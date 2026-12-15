@@ -1,15 +1,13 @@
 // ChemiAI backend: a Vercel serverless function that holds the API key
 // and talks to Google Gemini (free tier). The browser never sees the key or the teacher prompt.
 
-// FREE version: uses Google Gemini's free tier (key from Google AI Studio, no card).
-// Set GEMINI_MODEL to a model that shows "Free of charge" on Google's pricing page.
 const NOTES = require("./notes");
-const { limit, MSG, GLOSSARY } = require("./_lib");
+const { limit, verifyUser, MSG, GLOSSARY } = require("./_lib");
 const MODEL = process.env.GEMINI_MODEL || "gemini-flash-lite-latest";
-const MAX_OUTPUT_TOKENS = 2000;       // cap per answer
-const MAX_MESSAGES = 8;               // history sent per request
+const MAX_OUTPUT_TOKENS = 2000;
+const MAX_MESSAGES = 8;
 const MAX_CHARS = 1200;
-const MAX_IMAGE_B64 = 1500000;        // ~1.1 MB image after compression               // max length of one message
+const MAX_IMAGE_B64 = 1500000;
 
 const CHAPTERS = [
   ["১","Concepts of Chemistry","রসায়নের ধারণা","1-16"],
@@ -47,7 +45,6 @@ ${GLOSSARY}
 NCTB রসায়ন (নবম–দশম, ২০২৬ সংস্করণ) অধ্যায়সমূহ:
 ${CHAPTERS.map(c => `${c[0]}. ${c[1]} (${c[2]}) পৃষ্ঠা ${c[3]}`).join("\n")}`;
 
-// Keywords that suggest a chapter when the student did not pick one.
 const KEYWORDS = {
   "১": /scientific method|research step|গবেষণা|alchemy|আলকেমি|jabir|জাবির|lab safety|safety sign|hazard|ল্যাবরেটরির নিরাপত্তা|branches of chemistry/i,
   "৮": /electrolysis|তড়িৎ বিশ্লেষণ|electrolytic|galvanic|daniell|ড্যানিয়েল|electroplat|তড়িৎ প্রলেপ|salt bridge|dry cell|bond energy|বন্ধন শক্তি|nuclear|fission|fusion|ফিশন|ফিউশন|greenhouse|global warming|কোষ|anode|cathode|অ্যানোড|ক্যাথোড/i,
@@ -63,7 +60,6 @@ const KEYWORDS = {
   "৭": /oxidation|redox|জারণ|বিজারণ|oxidant|reductant|exothermic|endothermic|তাপহারী|তাপউৎপাদী|le chatelier|equilibrium|সাম্যাবস্থা|neutraliz|প্রশমন|precipitat|অধঃক্ষেপ|rate of reaction|reversible|rust|মরিচা|isomeri|polymeri|hydrolysis|hydration/i,
 };
 
-// Attach notes: the chapter the student picked, or up to 2 chapters guessed from keywords.
 function notesFor(chapter, text) {
   let keys = NOTES[chapter] ? [chapter] : Object.keys(KEYWORDS).filter(k => NOTES[k] && KEYWORDS[k].test(text || "")).slice(0, 2);
   if (!keys.length) return "";
@@ -91,8 +87,10 @@ module.exports = async function handler(req, res) {
   if (req.method !== "POST") { res.statusCode = 405; return res.end("Method not allowed"); }
   if (!process.env.GEMINI_API_KEY) { res.statusCode = 500; return res.end("Server not configured"); }
 
+  const user = await verifyUser(req);
   const ip = (req.headers["x-forwarded-for"] || "").split(",")[0].trim() || req.socket.remoteAddress || "unknown";
-  const why = await limit(ip, "chat");
+  const identifier = user ? `u_${user.uid}` : ip;
+  const why = await limit(identifier, "chat", !!user);
   if (why) {
     res.statusCode = 429;
     res.setHeader("Content-Type", "text/plain; charset=utf-8");
