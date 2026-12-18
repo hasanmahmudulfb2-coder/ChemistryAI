@@ -8,6 +8,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#0f7b63">
+<script>document.documentElement.classList.add("auth-wait");setTimeout(function(){document.documentElement.classList.remove("auth-wait")},6000)</script>
 <script src="app.js" defer></script>
 <style>
 :root{--bg:#f6f8f7;--h1:#eaf7f2;--h2:#d3eee4;--glass:rgba(255,255,255,.7);--card:#fff;--ink:#1c2b27;--mute:#5d6f69;--brand:#0f7b63;--brand-ink:#fff;--bub:#e3f3ee;--line:#d8e2de;
@@ -52,11 +53,11 @@ button:disabled{opacity:.5}
 @font-face{font-family:"NSB";src:url(vendor/nsb400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0980-09FF,U+200C-200D,U+0964-0965}
 @font-face{font-family:"NSB";src:url(vendor/nsb700.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0980-09FF,U+200C-200D,U+0964-0965}
 :root{--fs:1}
-body,button,textarea,select,input{font-family:"NSB",system-ui,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+body,button,textarea,select{font-family:"NSB",system-ui,"Segoe UI",Roboto,"Noto Sans",sans-serif}
 header,main,.bar{position:relative;z-index:1}
 .bgart{position:fixed;inset:0;width:100%;height:100%;z-index:0;color:var(--brand);opacity:.085;pointer-events:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bgart{opacity:.13}}
-a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 #chat{max-width:1100px;padding:16px clamp(10px,3vw,28px);gap:14px}
 .msg{font-size:calc(1rem*var(--fs))}
 .msg.u{max-width:80%}
@@ -97,28 +98,7 @@ button.send{width:52px;min-width:52px;padding:0;border-radius:50%;display:inline
 .mic.on{background:#d32f2f;border-color:#d32f2f;color:#fff;animation:rec 1.2s ease-in-out infinite}
 @keyframes rec{0%,100%{box-shadow:0 0 0 0 rgba(211,47,47,.6)}50%{box-shadow:0 0 0 9px rgba(211,47,47,0)}}
 @media (prefers-reduced-motion:reduce){.mic.on{animation:none}}
-
-/* Auth UI Styles */
-.auth-bar{position:absolute;top:10px;right:14px;z-index:10;display:flex;align-items:center;gap:8px}
-.auth-btn{border:1px solid var(--brand);background:var(--brand);color:var(--brand-ink);border-radius:999px;padding:5px 14px;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.1)}
-.auth-btn:hover{opacity:.92}
-.user-pill{display:none;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);padding:3px 10px 3px 4px;border-radius:999px;font-size:.82rem;box-shadow:0 2px 6px rgba(0,0,0,.08)}
-.user-pill img{width:26px;height:26px;border-radius:50%;object-fit:cover;border:1px solid var(--brand)}
-.user-pill button{border:0;background:transparent;color:#d32f2f;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;padding:2px 4px}
-body.chatting .auth-bar{top:6px;right:10px}
-.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999;align-items:center;justify-content:center;padding:16px}
-.modal-card{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;width:100%;max-width:370px;padding:22px;position:relative;box-shadow:0 12px 32px rgba(0,0,0,.25)}
-.modal-close{position:absolute;top:10px;right:14px;border:0;background:transparent;color:var(--mute);font-size:1.5rem;cursor:pointer;line-height:1}
-.modal-card h2{margin:0 0 6px;font-size:1.25rem;color:var(--brand);text-align:center}
-.modal-card p.sub{margin:0 0 16px;font-size:.85rem;color:var(--mute);text-align:center}
-.g-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:700;font-size:.92rem;cursor:pointer;margin-bottom:12px}
-.g-btn:hover{border-color:var(--brand)}
-.divider{text-align:center;font-size:.78rem;color:var(--mute);margin:10px 0}
-.f-inp{width:100%;padding:10px 12px;margin-bottom:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:.92rem}
-.sub-btn{width:100%;padding:10px;border:0;border-radius:10px;background:var(--brand);color:var(--brand-ink);font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;margin-top:2px}
-.auth-err{color:#d32f2f;font-size:.82rem;margin-bottom:8px;text-align:center;display:none}
-.auth-sw{text-align:center;font-size:.84rem;margin-top:14px;color:var(--mute)}
-.auth-sw a{color:var(--brand);font-weight:700;text-decoration:none}
+.auth-wait body{visibility:hidden}
 </style>
 </head>
 <body>
@@ -129,26 +109,21 @@ body.chatting .auth-bar{top:6px;right:10px}
 <g transform="translate(150 150)"><path d="M0 0L26 -14M0 0L24 18M0 0L-26 10"/><circle r="6" fill="currentColor"/><circle cx="26" cy="-14" r="5"/><circle cx="24" cy="18" r="5"/><circle cx="-26" cy="10" r="5"/></g></g>
 <g fill="currentColor" font-family="system-ui,sans-serif" font-weight="700"><text x="110" y="112" font-size="24" transform="rotate(-10 110 112)">H₂O</text><text x="270" y="70" font-size="26">Na</text><text x="14" y="130" font-size="24">Cl</text><text x="170" y="236" font-size="22">CO₂</text><text x="116" y="42" font-size="20">pH</text><text x="22" y="256" font-size="22">Fe</text><text x="250" y="250" font-size="22">O₂</text></g></pattern></defs><rect width="100%" height="100%" fill="url(#chem)"/></svg>
 <header class="hero">
-<div class="auth-bar">
-  <button type="button" class="auth-btn" id="loginBtn">👤 লগইন করো</button>
-  <div class="user-pill" id="userPill">
-    <img id="userImg" src="" alt="User">
-    <span id="userName">শিক্ষার্থী</span>
-    <button type="button" id="logoutBtn" title="লগআউট">লগআউট</button>
-  </div>
-</div>
 <svg class="art hl" viewBox="0 0 420 200" preserveAspectRatio="xMinYMid meet" aria-hidden="true">
   <line x1="10" y1="166" x2="410" y2="166" stroke="#3d5a54" stroke-opacity=".25" stroke-width="3" stroke-linecap="round"/>
   <g fill="#43b89c" fill-opacity=".5"><circle cx="30" cy="30" r="5"/><circle cx="196" cy="26" r="4"/><circle cx="300" cy="150" r="4"/><circle cx="400" cy="120" r="5"/><circle cx="14" cy="96" r="3"/></g>
+  <!-- Erlenmeyer flask -->
   <path class="g" stroke="#3b82c4" d="M50 36V84L22 150Q18 162 32 162H88Q102 162 98 150L70 84V36Z"/>
   <path d="M33 118H87L98 150Q102 162 88 162H32Q18 162 22 150Z" fill="#3b82c4" fill-opacity=".85"/>
   <rect x="45" y="29" width="30" height="8" rx="4" fill="#3b82c4"/>
   <circle cx="52" cy="136" r="4" fill="#fff" fill-opacity=".7"/><circle cx="68" cy="128" r="3" fill="#fff" fill-opacity=".7"/>
+  <!-- Beaker -->
   <path class="g" stroke="#f4a62a" d="M120 62V150Q120 162 132 162H168Q180 162 180 150V62Z"/>
   <path d="M120 104H180V150Q180 162 168 162H132Q120 162 120 150Z" fill="#f4a62a" fill-opacity=".85"/>
   <path d="M115 58H185" stroke="#f4a62a" stroke-width="5" stroke-linecap="round"/>
   <g stroke="#3d5a54" stroke-opacity=".55" stroke-width="2.5" stroke-linecap="round"><path d="M120 78H134"/><path d="M120 91H128"/><path d="M120 117H134"/><path d="M120 130H128"/></g>
   <circle cx="150" cy="140" r="4" fill="#fff" fill-opacity=".75"/><circle cx="164" cy="125" r="3" fill="#fff" fill-opacity=".75"/>
+  <!-- Test tubes -->
   <g stroke-width="2.5">
    <path class="g" stroke="#ef6a5b" d="M214 66H232V138A9 9 0 0 1 214 138Z"/><path d="M214 108H232V138A9 9 0 0 1 214 138Z" fill="#ef6a5b" fill-opacity=".85"/>
    <path class="g" stroke="#0f7b63" d="M240 52H258V138A9 9 0 0 1 240 138Z"/><path d="M240 96H258V138A9 9 0 0 1 240 138Z" fill="#0f7b63" fill-opacity=".85"/>
@@ -156,6 +131,7 @@ body.chatting .auth-bar{top:6px;right:10px}
   </g>
   <rect x="206" y="128" width="86" height="9" rx="4.5" fill="#3d5a54"/>
   <rect x="214" y="136" width="8" height="30" rx="3" fill="#3d5a54"/><rect x="276" y="136" width="8" height="30" rx="3" fill="#3d5a54"/>
+  <!-- Atom -->
   <g transform="translate(352 70)" fill="none" stroke="#7c5cc4" stroke-width="2.5">
    <ellipse rx="36" ry="13"/><ellipse rx="36" ry="13" transform="rotate(60)"/><ellipse rx="36" ry="13" transform="rotate(120)"/>
    <circle r="8" fill="#ef6a5b" stroke="none"/>
@@ -165,6 +141,7 @@ body.chatting .auth-bar{top:6px;right:10px}
 <svg class="art hr" viewBox="0 0 420 200" preserveAspectRatio="xMaxYMid meet" aria-hidden="true">
   <line x1="10" y1="166" x2="410" y2="166" stroke="#3d5a54" stroke-opacity=".25" stroke-width="3" stroke-linecap="round"/>
   <g fill="#43b89c" fill-opacity=".5"><circle cx="20" cy="24" r="4"/><circle cx="210" cy="20" r="5"/><circle cx="318" cy="120" r="4"/><circle cx="196" cy="150" r="3"/><circle cx="404" cy="40" r="4"/></g>
+  <!-- Periodic table fragment -->
   <g font-family="system-ui,sans-serif" font-weight="700" text-anchor="middle">
    <g fill="#43b89c"><rect x="24" y="30" width="38" height="38" rx="7"/></g><g fill="#ef6a5b"><rect x="66" y="30" width="38" height="38" rx="7"/><rect x="108" y="30" width="38" height="38" rx="7"/><rect x="150" y="30" width="38" height="38" rx="7"/></g>
    <g fill="#3b82c4"><rect x="24" y="72" width="38" height="38" rx="7"/></g><g fill="#43b89c"><rect x="66" y="72" width="38" height="38" rx="7"/></g><g fill="#ef6a5b"><rect x="108" y="72" width="38" height="38" rx="7"/><rect x="150" y="72" width="38" height="38" rx="7"/></g>
@@ -172,9 +149,11 @@ body.chatting .auth-bar{top:6px;right:10px}
    <g fill="#fff" font-size="15"><text x="43" y="55">B</text><text x="85" y="55">C</text><text x="127" y="55">N</text><text x="169" y="55">O</text><text x="43" y="97">Al</text><text x="85" y="97">Si</text><text x="127" y="97">P</text><text x="169" y="97">S</text><text x="43" y="139">Ga</text><text x="85" y="139">Ge</text><text x="127" y="139">As</text><text x="169" y="139">Se</text></g>
    <g fill="#fff" fill-opacity=".85" font-size="8" font-weight="600"><text x="32" y="41">5</text><text x="74" y="41">6</text><text x="116" y="41">7</text><text x="158" y="41">8</text><text x="32" y="83">13</text><text x="74" y="83">14</text><text x="116" y="83">15</text><text x="158" y="83">16</text></g>
   </g>
+  <!-- Molecular model -->
   <g stroke="#8aa39c" stroke-width="6" stroke-linecap="round"><path d="M262 94L232 62"/><path d="M262 94L296 66"/><path d="M262 94L270 140"/><path d="M262 94L226 118"/></g>
   <circle cx="262" cy="94" r="17" fill="#0f7b63"/><circle cx="256" cy="88" r="5" fill="#fff" fill-opacity=".35"/>
   <circle cx="232" cy="62" r="11" fill="#ef6a5b"/><circle cx="296" cy="66" r="11" fill="#ef6a5b"/><circle cx="270" cy="140" r="11" fill="#f4a62a"/><circle cx="226" cy="118" r="9" fill="#3b82c4"/>
+  <!-- Bunsen burner -->
   <path d="M362 92Q342 64 362 28Q382 64 362 92Z" fill="#ef6a5b"/><path d="M362 90Q351 72 362 52Q373 72 362 90Z" fill="#f4a62a"/><path d="M362 88Q357 78 362 68Q367 78 362 88Z" fill="#fff6c8"/>
   <rect x="355" y="94" width="14" height="62" rx="4" fill="#3d5a54"/><rect x="351" y="112" width="22" height="8" rx="3" fill="#f4a62a"/>
   <path d="M334 166Q334 152 362 152Q390 152 390 166Z" fill="#3d5a54"/>
@@ -182,27 +161,6 @@ body.chatting .auth-bar{top:6px;right:10px}
 </svg>
 <div class="t"><h1><b>ChemiAI</b> – তোমার রসায়ন শিক্ষক</h1><p>SSC (নবম–দশম) · NCTB পাঠ্যবই অনুসারে</p><div class="tags"><span>📷 ছবি দিয়ে প্রশ্ন</span><span>🧪 ধাপে ধাপে সমাধান</span><span>📖 পাঠ্যবইয়ের সংযোগ</span><a class="lnk hot" href="test.html">📝 MCQ টেস্ট দাও</a></div></div>
 </header>
-
-<!-- Login / Signup Modal -->
-<div class="modal-bg" id="authModal" role="dialog" aria-modal="true">
-  <div class="modal-card">
-    <button type="button" class="modal-close" id="closeModal" aria-label="বন্ধ করো">×</button>
-    <h2 id="authTitle">ChemiAI-তে লগইন করো</h2>
-    <p class="sub">লগইন করলে প্রতিদিন আরও বেশি প্রশ্ন ও MCQ টেস্ট দিতে পারবে</p>
-    <div class="auth-err" id="authErr"></div>
-    <button type="button" class="g-btn" id="googleBtn">
-      <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
-      Google দিয়ে চালিয়ে যাও
-    </button>
-    <div class="divider">অথবা ইমেইল ব্যবহার করো</div>
-    <input type="text" class="f-inp" id="authNameInp" placeholder="তোমার নাম" style="display:none">
-    <input type="email" class="f-inp" id="authEmailInp" placeholder="ইমেইল অ্যাড্রেস">
-    <input type="password" class="f-inp" id="authPassInp" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)">
-    <button type="button" class="sub-btn" id="emailAuthBtn">লগইন</button>
-    <div class="auth-sw"><span id="authSwTxt">নতুন অ্যাকাউন্ট নেই?</span> <a href="javascript:void(0)" id="authSwLink">সাইন-আপ করো</a></div>
-  </div>
-</div>
-
 <main id="chat" aria-live="polite" aria-label="কথোপকথন">
   <div class="msg a">আসসালামু আলাইকুম! আমি তোমার রসায়ন শিক্ষক। যেকোনো রসায়নের প্রশ্ন লেখো, আমি সহজ বাংলায় ধাপে ধাপে বুঝিয়ে দেব। 😊
     <div class="chips" id="chips"></div>
@@ -214,106 +172,6 @@ body.chatting .auth-bar{top:6px;right:10px}
   <div class="row"><button class="cam" id="pick" aria-label="ছবি তোলো বা বাছাই করো" title="ছবি দাও">📷</button><input type="file" id="file" accept="image/*" hidden><textarea id="q" rows="1" placeholder="প্রশ্ন লেখো বা বলো…"></textarea><button class="cam mic" id="mic" type="button" aria-label="কথা বলে প্রশ্ন করো" title="কথা বলে প্রশ্ন করো (ব্রাউজার তোমার কথা তাদের স্পিচ সার্ভিসে পাঠাতে পারে)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button class="send" id="go" type="button" aria-label="পাঠাও" title="পাঠাও"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   <div class="note" lang="en">I can make mistakes. Please check before use.</div>
 </div>
-
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-  import { 
-    getAuth, GoogleAuthProvider, signInWithPopup, 
-    createUserWithEmailAndPassword, signInWithEmailAndPassword, 
-    updateProfile, signOut, onAuthStateChanged 
-  } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyD5R-VhPWxC96g9WcRsiwy6fMy6XPTufEc",
-    authDomain: "chemiai-bd.firebaseapp.com",
-    projectId: "chemiai-bd",
-    storageBucket: "chemiai-bd.firebasestorage.app",
-    messagingSenderId: "888057280572",
-    appId: "1:888057280572:web:edf2e1efa59f591987eb39"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const provider = new GoogleAuthProvider();
-  window.chemToken = null;
-  window.openAuthModal = () => {
-    document.getElementById("authErr").style.display = "none";
-    document.getElementById("authModal").style.display = "flex";
-  };
-
-  let isSignup = false;
-  const modal = document.getElementById("authModal");
-  const errBox = document.getElementById("authErr");
-  const showErr = (m) => { errBox.textContent = m; errBox.style.display = "block"; };
-
-  document.getElementById("loginBtn").onclick = window.openAuthModal;
-  document.getElementById("closeModal").onclick = () => { modal.style.display = "none"; };
-  modal.onclick = (e) => { if (e.target === modal) modal.style.display = "none"; };
-
-  document.getElementById("authSwLink").onclick = () => {
-    isSignup = !isSignup;
-    errBox.style.display = "none";
-    document.getElementById("authTitle").textContent = isSignup ? "নতুন অ্যাকাউন্ট তৈরি করো" : "ChemiAI-তে লগইন করো";
-    document.getElementById("authNameInp").style.display = isSignup ? "block" : "none";
-    document.getElementById("emailAuthBtn").textContent = isSignup ? "সাইন-আপ করো" : "লগইন";
-    document.getElementById("authSwTxt").textContent = isSignup ? "আগেই অ্যাকাউন্ট আছে?" : "নতুন অ্যাকাউন্ট নেই?";
-    document.getElementById("authSwLink").textContent = isSignup ? "লগইন করো" : "সাইন-আপ করো";
-  };
-
-  document.getElementById("googleBtn").onclick = async () => {
-    errBox.style.display = "none";
-    try {
-      await signInWithPopup(auth, provider);
-      modal.style.display = "none";
-    } catch (e) {
-      showErr("Google লগইন ব্যর্থ হয়েছে: " + e.message);
-    }
-  };
-
-  document.getElementById("emailAuthBtn").onclick = async () => {
-    errBox.style.display = "none";
-    const email = document.getElementById("authEmailInp").value.trim();
-    const pass = document.getElementById("authPassInp").value;
-    const name = document.getElementById("authNameInp").value.trim();
-    if (!email || !pass) return showErr("ইমেইল ও পাসওয়ার্ড দাও।");
-    try {
-      if (isSignup) {
-        const cred = await createUserWithEmailAndPassword(auth, email, pass);
-        if (name) {
-          await updateProfile(cred.user, { displayName: name });
-          document.getElementById("userName").textContent = name.split(" ")[0];
-        }
-      } else {
-        await signInWithEmailAndPassword(auth, email, pass);
-      }
-      modal.style.display = "none";
-    } catch (e) {
-      showErr("ত্রুটি: " + e.message);
-    }
-  };
-
-  document.getElementById("logoutBtn").onclick = () => signOut(auth);
-
-  onAuthStateChanged(auth, async (user) => {
-    const loginBtn = document.getElementById("loginBtn");
-    const userPill = document.getElementById("userPill");
-    if (user) {
-      window.chemToken = await user.getIdToken();
-      try { localStorage.setItem("chemiai_token", window.chemToken); } catch (e) {}
-      loginBtn.style.display = "none";
-      userPill.style.display = "flex";
-      const dName = user.displayName || user.email.split("@")[0];
-      document.getElementById("userName").textContent = dName.split(" ")[0];
-      document.getElementById("userImg").src = user.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(dName)}&background=0f7b63&color=fff`;
-    } else {
-      window.chemToken = null;
-      try { localStorage.removeItem("chemiai_token"); } catch (e) {}
-      loginBtn.style.display = "inline-block";
-      userPill.style.display = "none";
-    }
-  });
-</script>
-
 <script>
 var CH=[["১","Concepts of Chemistry","রসায়নের ধারণা","1-16"],["২","States of Matter","পদার্থের অবস্থা","17-34"],["৩","Structure of Matter","পদার্থের গঠন","35-58"],["৪","Periodic Table","পর্যায় সারণি","59-81"],["৫","Chemical Bond","রাসায়নিক বন্ধন","82-108"],["৬","Concept of Mole and Chemical Counting","মোল ধারণা ও রাসায়নিক গণনা","109-141"],["৭","Chemical Reactions","রাসায়নিক বিক্রিয়া","142-167"],["৮","Chemistry and Energy","রসায়ন ও শক্তি","168-205"],["৯","Acid-Base Balance","এসিড-ক্ষার সমতা","206-232"],["১০","Mineral Resources: Metal-Nonmetal","খনিজ সম্পদ: ধাতু-অধাতু","233-260"],["১১","Mineral Resources: Fossils","খনিজ সম্পদ: জীবাশ্ম","261-286"],["১২","Chemistry in Our Lives","আমাদের জীবনে রসায়ন","287-304"]];
 var chat=document.getElementById("chat"),q=document.getElementById("q"),go=document.getElementById("go"),chap=document.getElementById("chap"),hist=[];
@@ -343,16 +201,48 @@ function shrink(f){return new Promise(function(ok,no){var u=URL.createObjectURL(
     var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);
     var d=c.toDataURL("image/jpeg",0.8);URL.revokeObjectURL(u);ok({data:d.split(",")[1],url:d})};
   i.onerror=function(){URL.revokeObjectURL(u);no()};i.src=u})}
-var SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=document.getElementById("mic"),rec=null,listening=false;
-if(!SR){mic.style.display="none"}else{mic.onclick=function(){
-  if(listening){try{rec.stop()}catch(e){}return}
-  rec=new SR();rec.lang="bn-BD";rec.interimResults=true;rec.continuous=false;var base=q.value?q.value.trim()+" ":"";
-  rec.onstart=function(){listening=true;mic.classList.add("on");mic.setAttribute("aria-label","রেকর্ডিং বন্ধ করো")};
-  rec.onresult=function(e){var s="";for(var i=0;i<e.results.length;i++)s+=e.results[i][0].transcript;q.value=base+s};
-  rec.onerror=function(e){if(e.error=="not-allowed"||e.error=="service-not-allowed")add("a","🎤 মাইক্রোফোন ব্যবহারের অনুমতি দাও (ব্রাউজারের ঠিকানার পাশের তালা চিহ্নে চাপ দিয়ে)।");else if(e.error=="no-speech")add("a","🎤 কোনো কথা শোনা যায়নি। আবার চেষ্টা করো।");else if(e.error!="aborted")add("a","🎤 ভয়েস ইনপুট কাজ করছে না। লিখে প্রশ্ন করো।")};
-  rec.onend=function(){listening=false;mic.classList.remove("on");mic.setAttribute("aria-label","কথা বলে প্রশ্ন করো");q.focus()};
-  try{rec.start()}catch(e){}}}
-async function send(){if(listening&&rec){try{rec.stop()}catch(e){}}
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=document.getElementById("mic"),rec=null,listening=false,useSrv=false,mr=null,mstream=null,mtimer=null,srvBusy=false;
+var INAPP=/FBAN|FBAV|FB_IAB|FB4A|Instagram|Messenger|MicroMessenger|Line\/|; wv\)/i.test(navigator.userAgent);
+function micNote(t){add("a",t)}
+function setMic(on,label){mic.classList.toggle("on",on);mic.setAttribute("aria-label",label)}
+function recording(){return listening||(mr&&mr.state==="recording")}
+function stopAll(){try{if(rec&&listening)rec.stop()}catch(e){}try{if(mr&&mr.state!=="inactive")mr.stop()}catch(e){}}
+function canRec(){return !!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder)}
+if(!SR&&!canRec())mic.style.display="none";
+mic.onclick=function(){
+  if(srvBusy)return;
+  if(recording()){stopAll();return}
+  if(INAPP){micNote("🎤 ফেসবুক/মেসেঞ্জারের ভেতরের ব্রাউজারে ভয়েস কাজ করে না। উপরের ডান পাশের ⋮ (তিন ডট) মেনু থেকে \"Chrome-এ খোলো\" বা \"Open in browser\" বেছে নাও, তারপর আবার চেষ্টা করো।");return}
+  if(SR&&!useSrv)startSR();else startSrv();
+};
+function startSR(){
+  rec=new SR();rec.lang="bn-BD";rec.interimResults=true;rec.continuous=false;var base=q.value?q.value.trim()+" ":"",got=false,failed=false;
+  rec.onstart=function(){listening=true;setMic(true,"রেকর্ডিং বন্ধ করো")};
+  rec.onresult=function(e){got=true;var s="";for(var i=0;i<e.results.length;i++)s+=e.results[i][0].transcript;q.value=base+s};
+  rec.onerror=function(e){failed=true;var c=e.error;
+    if(c=="not-allowed")micNote("🎤 মাইক্রোফোন ব্যবহারের অনুমতি দাও (ব্রাউজারের ঠিকানার পাশের তালা চিহ্নে চাপ দিয়ে)।");
+    else if(c=="no-speech")micNote("🎤 কোনো কথা শোনা যায়নি। আবার চেষ্টা করো।");
+    else if(c=="audio-capture")micNote("🎤 মাইক্রোফোন পাওয়া যায়নি। মাইক ঠিক আছে কিনা দেখো।");
+    else if(c!="aborted"){useSrv=true;if(canRec()){micNote("🎤 ব্রাউজারের ভয়েস সেবা চলছে না, অন্য পদ্ধতিতে চেষ্টা করছি… এখন বলো।");setTimeout(startSrv,150)}else micNote("🎤 এই ব্রাউজারে ভয়েস কাজ করছে না। লিখে প্রশ্ন করো বা Chrome ব্যবহার করো।")}};
+  rec.onend=function(){listening=false;setMic(false,"কথা বলে প্রশ্ন করো");if(!failed&&!got)micNote("🎤 কোনো কথা শোনা যায়নি। আবার চেষ্টা করো।");q.focus()};
+  try{rec.start()}catch(e){useSrv=true;startSrv()}
+}
+async function startSrv(){
+  try{mstream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){micNote("🎤 মাইক্রোফোন ব্যবহারের অনুমতি দাও (ব্রাউজারের ঠিকানার পাশের তালা চিহ্নে চাপ দিয়ে)।");return}
+  var types=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg"],mt="";for(var i=0;i<types.length&&!mt;i++)if(MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(types[i]))mt=types[i];
+  var chunks=[];mr=mt?new MediaRecorder(mstream,{mimeType:mt}):new MediaRecorder(mstream);
+  mr.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+  mr.onstop=async function(){clearTimeout(mtimer);mstream.getTracks().forEach(function(t){t.stop()});setMic(false,"কথা বলে প্রশ্ন করো");
+    var blob=new Blob(chunks,{type:mr.mimeType||mt||"audio/webm"});if(blob.size<1500){micNote("🎤 কোনো কথা শোনা যায়নি। আবার চেষ্টা করো।");return}
+    srvBusy=true;mic.disabled=true;var old=q.placeholder;q.placeholder="🎤 লেখা তৈরি হচ্ছে…";
+    try{var b64=await new Promise(function(ok,no){var fr=new FileReader();fr.onload=function(){ok(String(fr.result).split(",")[1])};fr.onerror=no;fr.readAsDataURL(blob)});
+      var r=await fetch("/api/transcribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({audio:b64,mime:(blob.type||"audio/webm").split(";")[0]})}),j=await r.json();
+      if(r.status==401){location.replace("login.html");return}if(!r.ok||!j.text)throw new Error(j.error||"");q.value=(q.value?q.value.trim()+" ":"")+j.text}
+    catch(e){micNote("🎤 "+(e.message||"কথা বুঝতে পারিনি। আবার চেষ্টা করো বা লিখে প্রশ্ন করো।"))}
+    srvBusy=false;mic.disabled=false;q.placeholder=old;q.focus()};
+  mr.start();setMic(true,"রেকর্ডিং বন্ধ করো");mtimer=setTimeout(stopAll,25000);
+}
+async function send(){if(recording()){stopAll();return}
   var t=q.value.trim(),cur=img;if((!t&&!cur)||go.disabled)return;
   if(t.length>1200){add("a","প্রশ্নটি একটু ছোট করে লেখো (১২০০ অক্ষরের মধ্যে)।");return}
   if(!t)t="এই ছবির প্রশ্ন বা সমীকরণটি সমাধান করো।";
@@ -361,16 +251,9 @@ async function send(){if(listening&&rec){try{rec.stop()}catch(e){}}
   hist.push({role:"user",content:cur?t+" (ছবি দেওয়া হয়েছে)":t});
   var out=add("a hint","একটু ভাবছি… ⏳");go.disabled=true;
   try{
-    var hdrs={"Content-Type":"application/json"};
-    if(window.chemToken)hdrs["Authorization"]="Bearer "+window.chemToken;
-    var r=await fetch("/api/chat",{method:"POST",headers:hdrs,body:JSON.stringify({messages:hist,chapter:chap.value,image:cur?cur.data:null})});
-    if(!r.ok){
-      var errTxt=await r.text();out.className="msg a";out.textContent=errTxt;hist.pop();
-      if(r.status===429&&!window.chemToken&&window.openAuthModal){
-        var lb=document.createElement("button");lb.className="chip";lb.style.marginTop="8px";lb.style.fontWeight="700";lb.textContent="👤 এখনই লগইন করো";lb.onclick=window.openAuthModal;out.appendChild(document.createElement("br"));out.appendChild(lb);
-      }
-      return;
-    }
+    var r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:hist,chapter:chap.value,image:cur?cur.data:null})});
+    if(r.status==401){location.replace("login.html");return}
+    if(!r.ok){out.className="msg a";out.textContent=await r.text();hist.pop();return}
     var reader=r.body.getReader(),dec=new TextDecoder(),full="";
     for(;;){var s=await reader.read();if(s.done)break;full+=dec.decode(s.value,{stream:true});out.className="msg a";out.innerHTML=html(tidy(full));chat.scrollTop=chat.scrollHeight}
     full=tidy(full);out.innerHTML=html(full);hist.push({role:"assistant",content:full});tools(out,t,full,cur&&cur.url);chat.scrollTop=chat.scrollHeight;
@@ -380,7 +263,7 @@ async function send(){if(listening&&rec){try{rec.stop()}catch(e){}}
 go.onclick=send;
 q.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}});
 /* ---- answer formatting ---- */
-function esc(s){return s.replace(/[&<>]/g,function(c){return{"&":"&","<":"<",">":">"}[c]})}
+function esc(s){return s.replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
 var BN=/[\u0980-\u09FF]/,HD=/^(📌|🪜|✅|📖|💡|📷)/;
 function parse(t){return t.split("\n").map(function(l){var s=l.trim(),m;if(!s)return{k:"b"};
   if(HD.test(s))return{k:"h",t:s};

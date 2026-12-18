@@ -8,6 +8,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#0f7b63">
+<script>document.documentElement.classList.add("auth-wait");setTimeout(function(){document.documentElement.classList.remove("auth-wait")},6000)</script>
 <script src="app.js" defer></script>
 <style>
 :root{--bg:#f6f8f7;--h1:#eaf7f2;--h2:#d3eee4;--glass:rgba(255,255,255,.7);--card:#fff;--ink:#1c2b27;--mute:#5d6f69;--brand:#0f7b63;--brand-ink:#fff;--bub:#e3f3ee;--line:#d8e2de;
@@ -107,6 +108,7 @@ button.card{cursor:pointer}button.card:hover{border-color:var(--brand);box-shado
 .rv{margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
 .mode{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.mode .btn{margin:6px 8px 0 0}
 .chip2{border:1px solid var(--brand);background:var(--bub);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:.9rem;cursor:pointer;min-height:40px}
+.auth-wait body{visibility:hidden}
 </style>
 </head>
 <body>
@@ -474,7 +476,7 @@ async function startAI(c){
   put('<div class="panel"><div class="qt" role="status">🤖 নতুন প্রশ্ন তৈরি হচ্ছে… একটু অপেক্ষা করো।</div></div>');
   try{
     var r=await fetch("/api/quiz",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chapter:c})}),j=await r.json();
-    if(!r.ok||!j.questions)throw new Error(j.error||"");
+    if(r.status==401){location.replace("login.html");return}if(!r.ok||!j.questions)throw new Error(j.error||"");
     start(c,j.questions,true);
   }catch(e){put('<div class="panel"><div class="qt">😕 '+esc(e.message||"প্রশ্ন তৈরি করা যায়নি। আবার চেষ্টা করো।")+'</div><button class="btn" id="rt">আবার চেষ্টা করো</button><button class="btn alt" id="hm2">অন্য অধ্যায়</button></div>');
     document.getElementById("rt").onclick=function(){startAI(c)};document.getElementById("hm2").onclick=home}

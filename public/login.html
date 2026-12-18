@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>লগইন – ChemiAI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f7b63">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f6f8f7;--h1:#eaf7f2;--h2:#d3eee4;--glass:rgba(255,255,255,.7);--card:#fff;--ink:#1c2b27;--mute:#5d6f69;--brand:#0f7b63;--brand-ink:#fff;--bub:#e3f3ee;--line:#d8e2de;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111a17;--h1:#17372f;--h2:#0f2520;--glass:rgba(255,255,255,.14);--card:#1a2622;--ink:#e6efec;--mute:#93a8a1;--brand:#2fb894;--brand-ink:#08201a;--bub:#1f3a33;--line:#2c3d37;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111a17;--h1:#17372f;--h2:#0f2520;--glass:rgba(255,255,255,.14);--card:#1a2622;--ink:#e6efec;--mute:#93a8a1;--brand:#2fb894;--brand-ink:#08201a;--bub:#1f3a33;--line:#2c3d37;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans Bengali","Kalpurush","Siyam Rupali",system-ui,sans-serif;display:flex;flex-direction:column;line-height:1.7}
+.hero{position:relative;overflow:hidden;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 16px;background:linear-gradient(120deg,var(--h1),var(--h2));border-bottom:1px solid var(--line)}
+.hero .art{position:absolute;top:0;height:100%;width:auto;pointer-events:none}
+.hero .hl{left:0}.hero .hr{right:0}
+.hero .t{position:relative;z-index:1}
+.hero h1{margin:0;font-size:clamp(1.5rem,4.2vw,2.2rem);line-height:1.25;color:var(--ink);letter-spacing:.2px}
+.hero h1 b{color:var(--brand)}
+.hero p{margin:6px 0 0;font-size:.95rem;color:var(--mute)}
+.hero .tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.hero .tags span{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;font-size:.8rem;padding:3px 12px}
+@media (max-width:899px){.hero .art{opacity:.13}.hero{min-height:150px}}
+.g{fill:var(--glass);stroke-width:2.5}
+#chat{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px;max-width:760px;width:100%;margin:0 auto}
+.msg{padding:10px 14px;border-radius:14px;max-width:92%;white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere}
+.u{align-self:flex-end;background:var(--brand);color:var(--brand-ink)}
+.a{align-self:flex-start;background:var(--card);border:1px solid var(--line)}
+.hint{color:var(--mute);font-size:.9rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{border:1px solid var(--line);background:var(--bub);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:.88rem;cursor:pointer}
+.bar{border-top:1px solid var(--line);background:var(--card);padding:10px 12px}
+.row{display:flex;gap:8px;max-width:760px;margin:0 auto}
+.sel{max-width:760px;margin:0 auto 8px;display:flex;gap:8px}
+select{flex:1;font:inherit;font-size:.88rem;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-width:0}
+textarea{flex:1;font:inherit;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:none;min-height:46px;max-height:140px}
+button.send{border:0;border-radius:12px;background:var(--brand);color:var(--brand-ink);font:inherit;font-weight:700;padding:0 18px;cursor:pointer}
+button:disabled{opacity:.5}
+.pv{max-width:760px;margin:0 auto 8px;display:none;align-items:center;gap:8px}
+.pv img{height:56px;border-radius:8px;border:1px solid var(--line)}
+.pv button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;font:inherit;padding:2px 10px;cursor:pointer}
+.note{max-width:760px;margin:6px auto 0;color:var(--mute);font-size:.78rem;text-align:center}
+.cam{border:1px solid var(--line);background:var(--bg);border-radius:12px;font-size:1.3rem;padding:0 12px;cursor:pointer}
+.msg img{display:block;max-width:180px;max-height:180px;border-radius:8px;margin-bottom:6px}
+
+@font-face{font-family:"NSB";src:url(vendor/nsb400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0980-09FF,U+200C-200D,U+0964-0965}
+@font-face{font-family:"NSB";src:url(vendor/nsb700.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0980-09FF,U+200C-200D,U+0964-0965}
+:root{--fs:1}
+body,button,textarea,select{font-family:"NSB",system-ui,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+header,main,.bar{position:relative;z-index:1}
+.bgart{position:fixed;inset:0;width:100%;height:100%;z-index:0;color:var(--brand);opacity:.085;pointer-events:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bgart{opacity:.13}}
+a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+#chat{max-width:1100px;padding:16px clamp(10px,3vw,28px);gap:14px}
+.msg{font-size:calc(1rem*var(--fs))}
+.msg.u{max-width:80%}
+.msg.a{width:100%;max-width:100%;padding:18px clamp(14px,2.5vw,28px);white-space:normal;font-size:calc(1.05rem*var(--fs));line-height:1.9;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.msg.a.hint{width:auto}
+.msg.a>div.h{font-weight:700;color:var(--brand);margin-top:1em;font-size:1.06em}
+.msg.a>div.s{font-weight:700;margin-top:.7em}
+.msg.a>div.e{margin:.35em 0;padding:8px 14px;background:var(--bub);border-left:4px solid var(--brand);border-radius:8px;font-family:"Cambria Math","STIX Two Math","Noto Sans Math","NSB",system-ui,serif;font-size:1.12em;overflow-x:auto;white-space:nowrap}
+.msg.a>div.l{padding-left:1.4em;position:relative}
+.msg.a>div.l::before{content:"•";position:absolute;left:.35em;color:var(--brand);font-weight:700}
+.msg.a>div.bk{height:.5em}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.tools button{min-height:44px;border:1px solid var(--brand);background:var(--bub);color:var(--ink);border-radius:10px;padding:0 14px;font:inherit;font-size:.9rem;cursor:pointer}
+.tools button:hover:not(:disabled){background:var(--brand);color:var(--brand-ink)}
+.row,.sel,.note,.pv{max-width:1100px}
+textarea{min-height:52px;font-size:calc(1rem*var(--fs))}
+button.send,.cam{min-height:52px}
+.fs{display:flex;gap:6px}.fs button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font:inherit;min-width:44px;min-height:36px;cursor:pointer}
+.sel{display:flex;gap:8px;align-items:center}
+body.chatting .hero{min-height:0;padding:8px 16px}
+body.chatting .hero .art,body.chatting .hero p,body.chatting .hero .tags{display:none}
+body.chatting .hero h1{font-size:1.15rem}
+.lnk{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid var(--brand);border-radius:10px;color:var(--brand);background:var(--bub);text-decoration:none;font-size:.9rem;white-space:nowrap}
+.sheet{--ink:#1c2b27;--bub:#e3f3ee;--brand:#0f7b63;--line:#d8e2de;--mute:#5d6f69;position:absolute;left:-10000px;top:0;width:794px;padding:36px 44px;background:#fff;color:#1c2b27;font-size:16px;line-height:1.85;box-sizing:border-box}
+.sheet .sh-h{font-size:22px;color:#0f7b63;border-bottom:3px solid #0f7b63;padding-bottom:8px;margin-bottom:12px}
+.sheet .sh-q{font-weight:700;margin-bottom:8px}.sheet img{max-width:260px;display:block;margin:8px 0}
+.sheet .h{font-weight:700;color:#0f7b63;margin-top:12px}.sheet .s{font-weight:700;margin-top:6px}
+.sheet .e{margin:4px 0;padding:6px 12px;background:#e3f3ee;border-left:4px solid #0f7b63;border-radius:6px;font-family:"Cambria Math","STIX Two Math","Noto Sans Math","NSB",serif;font-size:18px}
+.sheet .l{padding-left:22px;position:relative}.sheet .l::before{content:"•";position:absolute;left:6px;color:#0f7b63;font-weight:700}.sheet .bk{height:8px}
+.sheet .sh-f{margin-top:16px;padding-top:8px;border-top:1px solid #d8e2de;font-size:12px;color:#5d6f69}
+@media print{.bgart,.bar,.hero{display:none}}
+.lnk.hot{background:#d32f2f;border-color:#d32f2f;color:#fff;font-weight:700;animation:hot 1.4s ease-in-out infinite}
+.lnk.hot:hover{background:#b71c1c;border-color:#b71c1c}
+@keyframes hot{0%,100%{box-shadow:0 0 0 0 rgba(211,47,47,.7);transform:scale(1)}50%{box-shadow:0 0 14px 6px rgba(211,47,47,.35);transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){.lnk.hot{animation:none}}
+button.send{width:52px;min-width:52px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.mic{display:inline-flex;align-items:center;justify-content:center;min-width:52px}
+.mic.on{background:#d32f2f;border-color:#d32f2f;color:#fff;animation:rec 1.2s ease-in-out infinite}
+@keyframes rec{0%,100%{box-shadow:0 0 0 0 rgba(211,47,47,.6)}50%{box-shadow:0 0 0 9px rgba(211,47,47,0)}}
+@media (prefers-reduced-motion:reduce){.mic.on{animation:none}}
+
+.auth{flex:1;position:relative;z-index:1;display:flex;justify-content:center;align-items:flex-start;padding:22px 14px 40px}
+.card2{width:min(440px,100%);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tabs button{flex:1;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.card2 label{display:block;font-weight:700;margin:12px 0 4px}
+.card2 input[type=email],.card2 input[type=password],.card2 input[type=text]{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;background:var(--bg);color:var(--ink)}
+.pw{position:relative}.pw button{position:absolute;right:4px;top:4px;min-height:40px;min-width:48px;border:0;background:none;color:var(--brand);font:inherit;font-weight:700;cursor:pointer}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:.92rem}.chk input{width:22px;height:22px;margin-top:2px;flex:none}
+.go2{width:100%;min-height:52px;margin-top:16px;border:0;border-radius:12px;background:var(--brand);color:var(--brand-ink);font:inherit;font-weight:700;font-size:1.05rem;cursor:pointer}.go2:disabled{opacity:.6}
+.msg2{min-height:1.5em;margin-top:12px;font-weight:700}.msg2.err{color:#c62828}.msg2.ok{color:var(--brand)}
+@media (prefers-color-scheme:dark){.msg2.err{color:#ff8a80}}
+.hint2{color:var(--mute);font-size:.85rem;margin-top:6px}
+.card2 a{color:var(--brand)}
+.card2 [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<svg class="bgart" aria-hidden="true" focusable="false"><defs><pattern id="chem" width="320" height="270" patternUnits="userSpaceOnUse"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(62 58)"><ellipse rx="30" ry="11"/><ellipse rx="30" ry="11" transform="rotate(60)"/><ellipse rx="30" ry="11" transform="rotate(120)"/><circle r="4" fill="currentColor"/></g>
+<polygon points="212,26 234,39 234,65 212,78 190,65 190,39"/><circle cx="212" cy="52" r="12"/>
+<path d="M270 150v24l-15 30h46l-15-30v-24M264 150h18"/><path d="M60 170v46a8 8 0 0 0 16 0v-46zM92 180v36a8 8 0 0 0 16 0v-36z"/>
+<g transform="translate(150 150)"><path d="M0 0L26 -14M0 0L24 18M0 0L-26 10"/><circle r="6" fill="currentColor"/><circle cx="26" cy="-14" r="5"/><circle cx="24" cy="18" r="5"/><circle cx="-26" cy="10" r="5"/></g></g>
+<g fill="currentColor" font-family="system-ui,sans-serif" font-weight="700"><text x="110" y="112" font-size="24" transform="rotate(-10 110 112)">H₂O</text><text x="270" y="70" font-size="26">Na</text><text x="14" y="130" font-size="24">Cl</text><text x="170" y="236" font-size="22">CO₂</text><text x="116" y="42" font-size="20">pH</text><text x="22" y="256" font-size="22">Fe</text><text x="250" y="250" font-size="22">O₂</text></g></pattern></defs><rect width="100%" height="100%" fill="url(#chem)"/></svg>
+<header class="hero">
+<svg class="art hl" viewBox="0 0 420 200" preserveAspectRatio="xMinYMid meet" aria-hidden="true">
+  <line x1="10" y1="166" x2="410" y2="166" stroke="#3d5a54" stroke-opacity=".25" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#43b89c" fill-opacity=".5"><circle cx="30" cy="30" r="5"/><circle cx="196" cy="26" r="4"/><circle cx="300" cy="150" r="4"/><circle cx="400" cy="120" r="5"/><circle cx="14" cy="96" r="3"/></g>
+  <!-- Erlenmeyer flask -->
+  <path class="g" stroke="#3b82c4" d="M50 36V84L22 150Q18 162 32 162H88Q102 162 98 150L70 84V36Z"/>
+  <path d="M33 118H87L98 150Q102 162 88 162H32Q18 162 22 150Z" fill="#3b82c4" fill-opacity=".85"/>
+  <rect x="45" y="29" width="30" height="8" rx="4" fill="#3b82c4"/>
+  <circle cx="52" cy="136" r="4" fill="#fff" fill-opacity=".7"/><circle cx="68" cy="128" r="3" fill="#fff" fill-opacity=".7"/>
+  <!-- Beaker -->
+  <path class="g" stroke="#f4a62a" d="M120 62V150Q120 162 132 162H168Q180 162 180 150V62Z"/>
+  <path d="M120 104H180V150Q180 162 168 162H132Q120 162 120 150Z" fill="#f4a62a" fill-opacity=".85"/>
+  <path d="M115 58H185" stroke="#f4a62a" stroke-width="5" stroke-linecap="round"/>
+  <g stroke="#3d5a54" stroke-opacity=".55" stroke-width="2.5" stroke-linecap="round"><path d="M120 78H134"/><path d="M120 91H128"/><path d="M120 117H134"/><path d="M120 130H128"/></g>
+  <circle cx="150" cy="140" r="4" fill="#fff" fill-opacity=".75"/><circle cx="164" cy="125" r="3" fill="#fff" fill-opacity=".75"/>
+  <!-- Test tubes -->
+  <g stroke-width="2.5">
+   <path class="g" stroke="#ef6a5b" d="M214 66H232V138A9 9 0 0 1 214 138Z"/><path d="M214 108H232V138A9 9 0 0 1 214 138Z" fill="#ef6a5b" fill-opacity=".85"/>
+   <path class="g" stroke="#0f7b63" d="M240 52H258V138A9 9 0 0 1 240 138Z"/><path d="M240 96H258V138A9 9 0 0 1 240 138Z" fill="#0f7b63" fill-opacity=".85"/>
+   <path class="g" stroke="#7c5cc4" d="M266 74H284V138A9 9 0 0 1 266 138Z"/><path d="M266 118H284V138A9 9 0 0 1 266 138Z" fill="#7c5cc4" fill-opacity=".85"/>
+  </g>
+  <rect x="206" y="128" width="86" height="9" rx="4.5" fill="#3d5a54"/>
+  <rect x="214" y="136" width="8" height="30" rx="3" fill="#3d5a54"/><rect x="276" y="136" width="8" height="30" rx="3" fill="#3d5a54"/>
+  <!-- Atom -->
+  <g transform="translate(352 70)" fill="none" stroke="#7c5cc4" stroke-width="2.5">
+   <ellipse rx="36" ry="13"/><ellipse rx="36" ry="13" transform="rotate(60)"/><ellipse rx="36" ry="13" transform="rotate(120)"/>
+   <circle r="8" fill="#ef6a5b" stroke="none"/>
+   <circle cx="36" cy="0" r="5" fill="#f4a62a" stroke="none"/><circle cx="-18" cy="31" r="5" fill="#43b89c" stroke="none"/><circle cx="-18" cy="-31" r="5" fill="#3b82c4" stroke="none"/>
+  </g>
+</svg>
+<svg class="art hr" viewBox="0 0 420 200" preserveAspectRatio="xMaxYMid meet" aria-hidden="true">
+  <line x1="10" y1="166" x2="410" y2="166" stroke="#3d5a54" stroke-opacity=".25" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#43b89c" fill-opacity=".5"><circle cx="20" cy="24" r="4"/><circle cx="210" cy="20" r="5"/><circle cx="318" cy="120" r="4"/><circle cx="196" cy="150" r="3"/><circle cx="404" cy="40" r="4"/></g>
+  <!-- Periodic table fragment -->
+  <g font-family="system-ui,sans-serif" font-weight="700" text-anchor="middle">
+   <g fill="#43b89c"><rect x="24" y="30" width="38" height="38" rx="7"/></g><g fill="#ef6a5b"><rect x="66" y="30" width="38" height="38" rx="7"/><rect x="108" y="30" width="38" height="38" rx="7"/><rect x="150" y="30" width="38" height="38" rx="7"/></g>
+   <g fill="#3b82c4"><rect x="24" y="72" width="38" height="38" rx="7"/></g><g fill="#43b89c"><rect x="66" y="72" width="38" height="38" rx="7"/></g><g fill="#ef6a5b"><rect x="108" y="72" width="38" height="38" rx="7"/><rect x="150" y="72" width="38" height="38" rx="7"/></g>
+   <g fill="#3b82c4"><rect x="24" y="114" width="38" height="38" rx="7"/></g><g fill="#43b89c"><rect x="66" y="114" width="38" height="38" rx="7"/></g><g fill="#f4a62a"><rect x="108" y="114" width="38" height="38" rx="7"/></g><g fill="#ef6a5b"><rect x="150" y="114" width="38" height="38" rx="7"/></g>
+   <g fill="#fff" font-size="15"><text x="43" y="55">B</text><text x="85" y="55">C</text><text x="127" y="55">N</text><text x="169" y="55">O</text><text x="43" y="97">Al</text><text x="85" y="97">Si</text><text x="127" y="97">P</text><text x="169" y="97">S</text><text x="43" y="139">Ga</text><text x="85" y="139">Ge</text><text x="127" y="139">As</text><text x="169" y="139">Se</text></g>
+   <g fill="#fff" fill-opacity=".85" font-size="8" font-weight="600"><text x="32" y="41">5</text><text x="74" y="41">6</text><text x="116" y="41">7</text><text x="158" y="41">8</text><text x="32" y="83">13</text><text x="74" y="83">14</text><text x="116" y="83">15</text><text x="158" y="83">16</text></g>
+  </g>
+  <!-- Molecular model -->
+  <g stroke="#8aa39c" stroke-width="6" stroke-linecap="round"><path d="M262 94L232 62"/><path d="M262 94L296 66"/><path d="M262 94L270 140"/><path d="M262 94L226 118"/></g>
+  <circle cx="262" cy="94" r="17" fill="#0f7b63"/><circle cx="256" cy="88" r="5" fill="#fff" fill-opacity=".35"/>
+  <circle cx="232" cy="62" r="11" fill="#ef6a5b"/><circle cx="296" cy="66" r="11" fill="#ef6a5b"/><circle cx="270" cy="140" r="11" fill="#f4a62a"/><circle cx="226" cy="118" r="9" fill="#3b82c4"/>
+  <!-- Bunsen burner -->
+  <path d="M362 92Q342 64 362 28Q382 64 362 92Z" fill="#ef6a5b"/><path d="M362 90Q351 72 362 52Q373 72 362 90Z" fill="#f4a62a"/><path d="M362 88Q357 78 362 68Q367 78 362 88Z" fill="#fff6c8"/>
+  <rect x="355" y="94" width="14" height="62" rx="4" fill="#3d5a54"/><rect x="351" y="112" width="22" height="8" rx="3" fill="#f4a62a"/>
+  <path d="M334 166Q334 152 362 152Q390 152 390 166Z" fill="#3d5a54"/>
+  <path d="M390 160H408" stroke="#3d5a54" stroke-width="5" stroke-linecap="round"/>
+</svg>
+<div class="t"><h1><b>ChemiAI</b> – তোমার রসায়ন শিক্ষক</h1><p>SSC (নবম–দশম) · NCTB পাঠ্যবই অনুসারে</p></div>
+</header>
+<main class="auth"><div class="card2">
+<div class="tabs" role="tablist" aria-label="লগইন বা নতুন অ্যাকাউন্ট"><button type="button" role="tab" id="tl" aria-selected="true">লগইন</button><button type="button" role="tab" id="ts" aria-selected="false">নতুন অ্যাকাউন্ট</button></div>
+<div id="fm" role="form" aria-label="অ্যাকাউন্ট ফর্ম">
+<div id="nmw" hidden><label for="nm">ডাকনাম (ঐচ্ছিক)</label><input id="nm" type="text" maxlength="30" autocomplete="nickname"><div class="hint2">আসল পুরো নাম না দিলেও চলবে।</div></div>
+<label for="em">ইমেইল</label><input id="em" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false">
+<label for="pw">পাসওয়ার্ড</label><div class="pw"><input id="pw" type="password" autocomplete="current-password" minlength="8" maxlength="64"><button type="button" id="eye" aria-label="পাসওয়ার্ড দেখাও">দেখাও</button></div>
+<div class="hint2" id="pwh" hidden>কমপক্ষে ৮ অক্ষর।</div>
+<label class="chk" id="cw" hidden><input id="cs" type="checkbox"><span>আমি (অথবা আমার অভিভাবক) <a href="privacy.html" target="_blank" rel="noopener">গোপনীয়তা নীতি</a> পড়েছি ও সম্মত।</span></label>
+<div class="msg2" id="ms" role="status" aria-live="polite"></div>
+<button class="go2" id="gb" type="button">লগইন করো</button>
+<div class="hint2" style="margin-top:12px">পাসওয়ার্ড ভুলে গেলে আপাতত নতুন ইমেইল দিয়ে নতুন অ্যাকাউন্ট খুলতে হবে।</div>
+</div></div></main>
+<script>
+var mode="login",$=function(i){return document.getElementById(i)};
+function setMode(m){mode=m;var s=m=="signup";$("tl").setAttribute("aria-selected",!s);$("ts").setAttribute("aria-selected",s);$("nmw").hidden=!s;$("cw").hidden=!s;$("pwh").hidden=!s;$("gb").textContent=s?"অ্যাকাউন্ট খোলো":"লগইন করো";$("pw").autocomplete=s?"new-password":"current-password";say("")}
+function say(t,c){var e=$("ms");e.textContent=t;e.className="msg2"+(c?" "+c:"")}
+$("tl").onclick=function(){setMode("login")};$("ts").onclick=function(){setMode("signup")};
+$("eye").onclick=function(){var p=$("pw"),h=p.type=="password";p.type=h?"text":"password";this.textContent=h?"লুকাও":"দেখাও";this.setAttribute("aria-label",h?"পাসওয়ার্ড লুকাও":"পাসওয়ার্ড দেখাও")};
+async function go(){
+  var em=$("em").value.trim(),pw=$("pw").value;
+  if(!em||!pw){say("ইমেইল ও পাসওয়ার্ড দুটোই লেখো।","err");return}
+  if(mode=="signup"&&pw.length<8){say("পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে।","err");return}
+  if(mode=="signup"&&!$("cs").checked){say("গোপনীয়তা নীতিতে সম্মতি দিতে হবে।","err");return}
+  $("gb").disabled=true;say("অপেক্ষা করো…");
+  try{
+    var r=await fetch("/api/auth",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify({action:mode,email:em,password:pw,name:$("nm").value,consent:mode=="signup"?$("cs").checked:undefined})});
+    var j=await r.json().catch(function(){return{}});
+    if(!r.ok){say(j.error||"কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করো।","err");$("gb").disabled=false;return}
+    say("✅ সফল! হোম পেজে যাচ্ছি…","ok");location.replace("./");
+  }catch(e){say("ইন্টারনেট সংযোগে সমস্যা হয়েছে। আবার চেষ্টা করো।","err");$("gb").disabled=false}
+}
+$("gb").onclick=go;["em","pw","nm"].forEach(function(i){$(i).addEventListener("keydown",function(e){if(e.key=="Enter"){e.preventDefault();go()}})});
+fetch("/api/auth",{credentials:"same-origin"}).then(function(r){if(r.ok)location.replace("./")}).catch(function(){});
+</script>
+</body>
+</html>
