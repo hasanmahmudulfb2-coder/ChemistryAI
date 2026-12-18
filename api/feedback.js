@@ -1,9 +1,11 @@
 // Student feedback: saved in Upstash (list "feedback") if configured, else written to Vercel logs.
+const { requireUser } = require("./_auth");
 const { limit, rpipe, MSG } = require("./_lib");
 module.exports = async function handler(req, res) {
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   const out = (code, o) => { res.statusCode = code; res.end(JSON.stringify(o)); };
   if (req.method !== "POST") return out(405, { error: "Method not allowed" });
+  if (!requireUser(req, res, true)) return;
   let b = req.body; if (typeof b === "string") { try { b = JSON.parse(b); } catch { b = null; } }
   const text = b && typeof b.text === "string" ? b.text.trim().slice(0, 500) : "";
   const rating = b && Number.isInteger(b.rating) && b.rating >= 1 && b.rating <= 5 ? b.rating : 0;

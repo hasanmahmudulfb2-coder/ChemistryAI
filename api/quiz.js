@@ -1,6 +1,7 @@
 // AI practice questions: generates new MCQs from the textbook notes of one chapter.
 const NOTES = require("./notes");
-const { limit, verifyUser, MSG, GLOSSARY } = require("./_lib");
+const { requireUser } = require("./_auth");
+const { limit, MSG, GLOSSARY } = require("./_lib");
 const MODEL = process.env.GEMINI_MODEL || "gemini-flash-lite-latest";
 
 function valid(arr) {
@@ -20,15 +21,13 @@ module.exports = async function handler(req, res) {
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   const fail = (code, msg) => { res.statusCode = code; res.end(JSON.stringify({ error: msg })); };
   if (req.method !== "POST") return fail(405, "Method not allowed");
+  if (!requireUser(req, res, true)) return;
   if (!process.env.GEMINI_API_KEY) return fail(500, "Server not configured");
   let body = req.body; if (typeof body === "string") { try { body = JSON.parse(body); } catch { body = null; } }
   const notes = body && NOTES[body.chapter];
   if (!notes) return fail(400, "অধ্যায় পাওয়া যায়নি।");
-
-  const user = await verifyUser(req);
   const ip = (req.headers["x-forwarded-for"] || "").split(",")[0].trim() || (req.socket && req.socket.remoteAddress) || "unknown";
-  const identifier = user ? `u_${user.uid}` : ip;
-  const why = await limit(identifier, "quiz", !!user);
+  const why = await limit(ip, "quiz");
   if (why) return fail(429, MSG[why]);
 
   const prompt = `তুমি বাংলাদেশের SSC রসায়ন শিক্ষক। নিচের পাঠ্যবইয়ের নোট থেকে ২০টি নতুন বহুনির্বাচনি প্রশ্ন (MCQ) তৈরি করো (অধ্যায়ের সব অংশ থেকে, কোনো প্রশ্ন একই নয়)।
